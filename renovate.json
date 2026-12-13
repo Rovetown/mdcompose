@@ -8,14 +8,16 @@
   ],
   "timezone": "Europe/Berlin",
   "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on the first day of the month"]
   },
   "packageRules": [
     {
-      "description": "Auto-merge patch and minor updates once every check passes.",
-      "matchUpdateTypes": ["patch", "minor"],
+      "description": "Auto-merge patch and minor updates once every check passes. 0.x is excluded because those can break in a patch release.",
+      "matchUpdateTypes": ["patch", "minor", "pin", "pinDigest", "digest"],
+      "matchCurrentVersion": "!/^0/",
       "automerge": true,
       "platformAutomerge": true
     },
